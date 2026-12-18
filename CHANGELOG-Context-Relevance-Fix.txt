@@ -1,0 +1,16 @@
+Vajra AI - Context Relevance Fix
+
+Scope:
+- Added explicit context relevance rules to the Groq system instruction.
+- The assistant should resolve pronouns, short follow-ups, and temporal references using the nearest relevant conversation turns.
+- Unrelated new topics are treated independently; e.g. a database PDF request after cricket discussion must not inherit cricket context.
+- Web-search detection now considers recent history only for likely follow-up prompts, allowing questions like "and the next match date?" to trigger search with the prior match context.
+- Educational explanations and ordinary PDF/document creation do not trigger web search merely because unrelated prior messages mentioned current events.
+
+Unchanged:
+- UI, styling, voice, image generation, Firebase/auth, and PDF UI files.
+- Existing response formatting instructions.
+
+Validation:
+- Source-level edits only. Run npm install and npm run build in the project root, then test in the deployed/local app.
+- This is relevance guidance plus heuristic search routing, not a guarantee of perfect semantic understanding.
